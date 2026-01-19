@@ -6,8 +6,23 @@ public class Byggnad {
 
     protected String kund;
 
-    Byggnad(int pris, int yta0, int yta1) {
+    public Byggnad(int pris, int yta0, int yta1, String kund) {
         this.pris = pris;
         this.yta0 = yta0;
+        this.yta1 = yta1;
+        this.kund = kund;
+    }
+
+    public String getKund() {
+        return kund;
+    }
+    public int getPris() {
+        return pris;
+    }
+    public int getYta0() {
+        return yta0;
+    }
+    public int getYta1() {
+        return yta1;
     }
 }
