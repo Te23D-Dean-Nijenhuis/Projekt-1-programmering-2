@@ -8,34 +8,34 @@ public class App {
 
         Scanner keyboard = new Scanner(System.in); // scanner som kan läsa användar input från konsolen
 
-        while (val != 5) {
+        while (val != 4) {
 
             Meny();
-            val = Val(5, keyboard); // val metod med 5 val.
+            val = Val(4, keyboard); // val metod med 5 val.
 
             switch (val) { // en switch baserat på val;
-                case 1:
+                case 1: {
+
                     System.out.println("Vad vill du göra för beställning?");
                     System.out.println("1. Villa");
                     System.out.println("2. Radhus");
                     System.out.println("3. Lägenhetshus");
                     System.out.println("4. Garage");
                     val = Val(4, keyboard); // val med 4 alternati
+                }
 
                     switch (val) {
-                        case 1:
-
+                        case 1: { // villa
                             System.out.print("Hur stor yta vill du ha inomhus? (m^2): ");
                             int yta0 = readint(keyboard);
 
-                            System.out.print("Hur sotry yta vill du ha som tomt? (m^2): ");
+                            System.out.print("Hur stor yta vill du ha som tomt? (m^2): ");
                             int yta1 = readint(keyboard);
 
-                            System.out.print(
-                                    "Hur vill du bli identifierad  (OBS!!!: du behöver komma ihåg detta för att ändra dina beställnigar): ");
+                            System.out.print("Hur vill du bli identifierad (kund): ");
                             String kund = readString(keyboard);
 
-                            System.out.print("Hur många rum vill du ha ?(exklusive bardum och kök): ");
+                            System.out.print("Hur många rum vill du ha? (exkl. badrum och kök): ");
                             int rum = readint(keyboard);
 
                             System.out.print("Hur många badrum vill du ha?: ");
@@ -44,56 +44,114 @@ public class App {
                             System.out.print("Hur många kök vill du ha?: ");
                             int kök = readint(keyboard);
 
-                            System.out.println("Hur många villor vill du beställa?");
+                            System.out.print("Hur många villor vill du beställa?: ");
                             int antal = readint(keyboard);
 
-                            int pris = antal * (yta0 * 40000 + yta1 * 2000); // bestämmer priste baserat på ytor;
+                            int pris = antal * (yta0 * 40000 + yta1 * 2000);
 
-                            Villa e = new Villa(pris, yta0, yta1, kund, antal, rum, badrum, kök); // skarar en instans
-                                                                                                  // av
-                            // villa baserat på
-                            // inputten
-
-                            beställningar.LäggTillBeställning(e); // lägger till instansen in i listan;
-
+                            Villa e = new Villa(pris, yta0, yta1, kund, antal, rum, badrum, kök);
+                            beställningar.LäggTillBeställning(e);
                             break;
+                        }
+                        case 2: { // radhus
+                            System.out.print("Hur stor yta vill du ha inomhus? (m^2): ");
+                            int yta0 = readint(keyboard);
 
-                        case 2:
+                            System.out.print("Hur stor yta vill du ha som tomt? (m^2): ");
+                            int yta1 = readint(keyboard);
 
+                            System.out.print("Hur vill du bli identifierad (kund): ");
+                            String kund = readString(keyboard);
+
+                            System.out.print("Hur många rum?: ");
+                            int rum = readint(keyboard);
+
+                            System.out.print("Hur många badrum?: ");
+                            int badrum = readint(keyboard);
+
+                            System.out.print("Hur många kök?: ");
+                            int kök = readint(keyboard);
+
+                            System.out.print("Hur många radhus vill du beställa?: ");
+                            int antal = readint(keyboard);
+
+                            int pris = antal * (yta0 * 35000 + yta1 * 1500);
+
+                            Radhus e = new Radhus(pris, yta0, yta1, kund, antal, rum, badrum, kök);
+                            beställningar.LäggTillBeställning(e);
                             break;
+                        }
+                        case 3: { // lägenhets hus
+                            System.out.print("Hur stor yta per lägenhet? (m^2): ");
+                            int yta0 = readint(keyboard);
 
-                        case 3:
+                            System.out.print("Hur stor tomtyta? (m^2): ");
+                            int yta1 = readint(keyboard);
 
+                            System.out.print("Hur vill du bli identifierad (kund): ");
+                            String kund = readString(keyboard);
+
+                            System.out.print("Hur många våningar?: ");
+                            int våningar = readint(keyboard);
+
+                            System.out.print("Hur många lägenheter per våning?: ");
+                            int lghPerVåning = readint(keyboard);
+
+                            System.out.print("Hur många lägenhetshus vill du beställa?: ");
+                            int antal = readint(keyboard);
+
+                            int pris = antal * våningar * lghPerVåning * (yta0 * 30000);
+
+                            LägenhetsHus e = new LägenhetsHus(
+                                    pris, yta0, yta1, kund, antal, våningar, lghPerVåning);
+                            beställningar.LäggTillBeställning(e);
                             break;
+                        }
 
-                        case 4:
+                        case 4: { // garage
+                            System.out.print("Hur stor yta per bil? (m^2): ");
+                            int yta0 = readint(keyboard);
 
+                            System.out.print("Hur stor övrig yta? (m^2): ");
+                            int yta1 = readint(keyboard);
+
+                            System.out.print("Hur vill du bli identifierad (kund): ");
+                            String kund = readString(keyboard);
+
+                            System.out.print("Hur många bilar ska garaget rymma?: ");
+                            int bilar = readint(keyboard);
+
+                            System.out.print("Hur många garage vill du beställa?: ");
+                            int antal = readint(keyboard);
+
+                            int pris = antal * (bilar * yta0 * 12000 + yta1 * 2000);
+
+                            Garage e = new Garage(pris, yta0, yta1, kund, antal, bilar);
+                            beställningar.LäggTillBeställning(e);
                             break;
-
-                        default:
-                            break;
+                        }
                     }
 
-                    break;
-
-                case 2:
-
-                    break;
-
-                case 3:
-
-                    break;
-
-                case 4: // skriv ut beställning
+                case 2: {
                     System.out.println("Vad är din identifikator?: ");
                     String kund = readString(keyboard);
                     beställningar.SkrivUtBeställning(kund);
 
                     break;
 
-                case 5:
+                }
+                case 3: {// skriv ut beställning
+                    System.out.println("Vad är din identifikator?: ");
+                    String kund = readString(keyboard);
+                    beställningar.SkrivUtBeställning(kund);
 
                     break;
+
+                }
+                case 4: {
+
+                    break;
+                }
                 default:
                     break;
             }
@@ -121,11 +179,10 @@ public class App {
     public static void Meny() { // en metod som skriver ut Val menyn.
         System.out.println("Meny: ");
         System.out.println("1. Lägg till en beställning.");
-        System.out.println("2. ändra en beställning.");
-        System.out.println("3. ta bort en beställning");
-        System.out.println("4. Skriv ut en beställning");
-        System.out.println("5. Avluta programmet");
-        System.out.println("Skriv 1 - 5. Tryck sedan enter för att välja");
+        System.out.println("2. ta bort en beställning");
+        System.out.println("3. Skriv ut en beställning");
+        System.out.println("4. Avluta programmet");
+        System.out.println("Skriv 1 - 4. Tryck sedan enter för att välja");
 
     }
 
