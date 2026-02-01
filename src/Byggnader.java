@@ -27,4 +27,5 @@ public class Byggnader {
     public int getYta1() {
         return yta1;
     }
+
 }

@@ -11,11 +11,24 @@ public class Beställningar {
         beställningar.add(e);
     }
 
-    public void TaBortBeställning(String namn){
+    public void TaBortBeställning(String kund){
         for (Byggnader byggnader : beställningar) {
-            
+        }
+    }
+    public void SkrivUtBeställning(String kund){ //skriver ut en beställning baserat på kunden
+        boolean found = false;
+        for (Byggnader byggnader : beställningar) {
+            if (kund.equals(byggnader.getKund())){
+                System.out.println(byggnader);
+                found = true;
+            }
+        }
+        if (!found) { // om kunden inte hittas
+            System.out.println("Ingen beställning hittades för kund: " + kund);
         }
     }
 
+    
+    
     
 }

@@ -7,94 +7,102 @@ public class App {
         Beställningar beställningar = new Beställningar();
 
         Scanner keyboard = new Scanner(System.in); // scanner som kan läsa användar input från konsolen
-        Meny();
-        val = Val(5, keyboard); // val metod med 5 val.
 
-        switch (val) { // en switch baserat på val;
-            case 1:
-                System.out.println("Vad vill du göra för beställning?");
-                System.out.println("1. Villa");
-                System.out.println("2. Radhus");
-                System.out.println("3. Lägenhetshus");
-                System.out.println("4. Garage");
-                val = Val(4, keyboard); // val med 4 alternati
+        while (val != 5) {
 
-                switch (val) {
-                    case 1:
+            Meny();
+            val = Val(5, keyboard); // val metod med 5 val.
 
-                        System.out.print("Hur stor yta vill du ha inomhus? (m^2): ");
-                        int yta0 = readint(keyboard);
+            switch (val) { // en switch baserat på val;
+                case 1:
+                    System.out.println("Vad vill du göra för beställning?");
+                    System.out.println("1. Villa");
+                    System.out.println("2. Radhus");
+                    System.out.println("3. Lägenhetshus");
+                    System.out.println("4. Garage");
+                    val = Val(4, keyboard); // val med 4 alternati
 
-                        System.out.print("Hur sotry yta vill du ha som tomt? (m^2): ");
-                        int yta1 = readint(keyboard);
+                    switch (val) {
+                        case 1:
 
-                        System.out.print(
-                                "Hur vill du bli identifierad  (OBS!!!: du behöver komma ihåg detta för att ändra dina beställnigar): ");
-                        String kund = readString(keyboard);
+                            System.out.print("Hur stor yta vill du ha inomhus? (m^2): ");
+                            int yta0 = readint(keyboard);
 
-                        System.out.print("Hur många rum vill du ha ?(exklusive bardum och kök): ");
-                        int rum = readint(keyboard);
+                            System.out.print("Hur sotry yta vill du ha som tomt? (m^2): ");
+                            int yta1 = readint(keyboard);
 
-                        System.out.print("Hur många badrum vill du ha?: ");
-                        int badrum = readint(keyboard);
+                            System.out.print(
+                                    "Hur vill du bli identifierad  (OBS!!!: du behöver komma ihåg detta för att ändra dina beställnigar): ");
+                            String kund = readString(keyboard);
 
-                        System.out.print("Hur många kök vill du ha?: ");
-                        int kök = readint(keyboard);
+                            System.out.print("Hur många rum vill du ha ?(exklusive bardum och kök): ");
+                            int rum = readint(keyboard);
 
-                        System.out.println("Hur många villor vill du beställa?");
-                        int antal = readint(keyboard);
+                            System.out.print("Hur många badrum vill du ha?: ");
+                            int badrum = readint(keyboard);
 
-                        int pris = yta0 * 40000 + yta1 * 2000; // bestämmer priste baserat på ytor;
+                            System.out.print("Hur många kök vill du ha?: ");
+                            int kök = readint(keyboard);
 
-                        Villa e = new Villa(pris, yta0, yta1, kund, antal, rum, badrum, kök); // skarar en instans av
-                                                                                              // villa baserat på
-                                                                                              // inputten
+                            System.out.println("Hur många villor vill du beställa?");
+                            int antal = readint(keyboard);
 
-                        beställningar.LäggTillBeställning(e); // lägger till instansen in i listan;
+                            int pris = yta0 * 40000 + yta1 * 2000; // bestämmer priste baserat på ytor;
 
-                        break;
+                            Villa e = new Villa(pris, yta0, yta1, kund, antal, rum, badrum, kök); // skarar en instans
+                                                                                                  // av
+                            // villa baserat på
+                            // inputten
 
-                    case 2:
+                            beställningar.LäggTillBeställning(e); // lägger till instansen in i listan;
 
-                        break;
+                            break;
 
-                    case 3:
+                        case 2:
 
-                        break;
+                            break;
 
-                    case 4:
+                        case 3:
 
-                        break;
+                            break;
 
-                    default:
-                        break;
-                }
+                        case 4:
 
-                break;
+                            break;
 
-            case 2:
+                        default:
+                            break;
+                    }
 
-                break;
+                    break;
 
-            case 3:
+                case 2:
 
-                break;
+                    break;
 
-            case 4:
+                case 3:
 
-                break;
+                    break;
 
-            case 5:
+                case 4: // skriv ut beställning
+                    System.out.println("Vad är din identifikator?: ");
+                    String kund = readString(keyboard);
+                    beställningar.SkrivUtBeställning(kund);
 
-                break;
-            default:
-                break;
+                    break;
+
+                case 5:
+
+                    break;
+                default:
+                    break;
+            }
         }
 
     }
 
     public static int Val(int antalVal, Scanner keyboard) throws InterruptedException { // dyanamisk val metod där det
-                                                                                        // går att besämma antalet val;
+        // går att besämma antalet val;
         boolean success = false;
         int val = 0;
         while (!success) {
