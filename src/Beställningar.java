@@ -1,18 +1,18 @@
 import java.util.ArrayList;
 
 public class Beställningar {
-    private ArrayList<Byggnad> beställningar;
+    private ArrayList<Byggnader> beställningar;
 
     public Beställningar(){
         beställningar = new ArrayList<>();
     }
 
-    public void LäggTillBeställning(Byggnad e){
+    public void LäggTillBeställning(Byggnader e){
         beställningar.add(e);
     }
 
     public void TaBortBeställning(String namn){
-        for (Byggnad byggnad : beställningar) {
+        for (Byggnader byggnader : beställningar) {
             
         }
     }

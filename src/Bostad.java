@@ -1,4 +1,4 @@
-public class Bostad extends Byggnad {
+public class Bostad extends Byggnader {
     protected int rum;
     protected int badrum;
     protected int kök;

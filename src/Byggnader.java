@@ -1,4 +1,4 @@
-public class Byggnad {
+public class Byggnader {
     protected int pris;
 
     protected int yta0; // yta 0 till exempel inne
@@ -7,7 +7,7 @@ public class Byggnad {
     protected String kund;
     protected int antal;
 
-    public Byggnad(int pris, int yta0, int yta1, String kund, int antal) {
+    public Byggnader(int pris, int yta0, int yta1, String kund, int antal) {
         this.pris = pris;
         this.yta0 = yta0;
         this.yta1 = yta1;

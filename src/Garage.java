@@ -1,4 +1,4 @@
-public class Garage extends Byggnad {
+public class Garage extends Byggnader {
     private int bilar;
 
     public Garage(int pris, int yta0, int yta1, String kund, int antal, int bilar) {

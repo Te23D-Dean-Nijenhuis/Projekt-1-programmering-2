@@ -1,4 +1,4 @@
-public class LägenhetsHus extends Byggnad{
+public class LägenhetsHus extends Byggnader{
     private int våningar;
     private int lägenheterPerVåning;
 
