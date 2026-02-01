@@ -94,20 +94,21 @@ public class App {
                             int våningar = readint(keyboard);
 
                             System.out.print("Hur många lägenheter per våning?: ");
-                            int lghPerVåning = readint(keyboard);
+                            int lägenheterPerVåning = readint(keyboard);
 
                             System.out.print("Hur många lägenhetshus vill du beställa?: ");
                             int antal = readint(keyboard);
 
-                            int pris = antal * våningar * lghPerVåning * (yta0 * 30000);
+                            int pris = antal * våningar * lägenheterPerVåning * (yta0 * 30000);
 
                             LägenhetsHus e = new LägenhetsHus(
-                                    pris, yta0, yta1, kund, antal, våningar, lghPerVåning);
+                                    pris, yta0, yta1, kund, antal, våningar, lägenheterPerVåning);
                             beställningar.LäggTillBeställning(e);
                             break;
                         }
 
                         case 4: { // garage
+                            val = 0;
                             System.out.print("Hur stor yta per bil? (m^2): ");
                             int yta0 = readint(keyboard);
 
@@ -134,7 +135,7 @@ public class App {
                 }
 
                 case 2: {
-                    System.out.println(val);
+                     // ta bort en beställning baserat på kund
                     System.out.println("Vad är din identifikator?: du tar bort");
                     String kund = readString(keyboard);
                     beställningar.TaBortBeställning(kund);
@@ -142,7 +143,7 @@ public class App {
                     break;
 
                 }
-                case 3: {// skriv ut beställning
+                case 3: {// skriv ut beställning baserat på kund
                     System.out.println("Vad är din identifikator?: du skriver ut");
                     String kund = readString(keyboard);
                     beställningar.SkrivUtBeställning(kund);
