@@ -22,7 +22,6 @@ public class App {
                     System.out.println("3. Lägenhetshus");
                     System.out.println("4. Garage");
                     val = Val(4, keyboard); // val med 4 alternati
-                }
 
                     switch (val) {
                         case 1: { // villa
@@ -131,17 +130,20 @@ public class App {
                             break;
                         }
                     }
+                    break;
+                }
 
                 case 2: {
-                    System.out.println("Vad är din identifikator?: ");
+                    System.out.println(val);
+                    System.out.println("Vad är din identifikator?: du tar bort");
                     String kund = readString(keyboard);
-                    beställningar.SkrivUtBeställning(kund);
+                    beställningar.TaBortBeställning(kund);
 
                     break;
 
                 }
                 case 3: {// skriv ut beställning
-                    System.out.println("Vad är din identifikator?: ");
+                    System.out.println("Vad är din identifikator?: du skriver ut");
                     String kund = readString(keyboard);
                     beställningar.SkrivUtBeställning(kund);
 
