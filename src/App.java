@@ -47,7 +47,7 @@ public class App {
                             System.out.println("Hur många villor vill du beställa?");
                             int antal = readint(keyboard);
 
-                            int pris = yta0 * 40000 + yta1 * 2000; // bestämmer priste baserat på ytor;
+                            int pris = antal * (yta0 * 40000 + yta1 * 2000); // bestämmer priste baserat på ytor;
 
                             Villa e = new Villa(pris, yta0, yta1, kund, antal, rum, badrum, kök); // skarar en instans
                                                                                                   // av

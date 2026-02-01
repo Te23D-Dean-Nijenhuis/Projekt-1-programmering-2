@@ -13,4 +13,19 @@ public class LägenhetsHus extends Byggnader{
     public int getLägenheterPerVåning() {
         return lägenheterPerVåning;
     }
+
+    @Override
+    public String toString() {
+        return "Lägenhetshus {" +
+                "antal=" + antal +
+                ", kund=" + kund +
+                ", pris=" + pris + "SEK" +
+                ", våningar=" + våningar +
+                ", lägenheter per våning" + lägenheterPerVåning +
+                ", yta per lägenhet inne=" + yta0 +
+                " m2, tomt för hela byggnaden=" + yta1 +
+                " m2}";
+    }
+
+
 }

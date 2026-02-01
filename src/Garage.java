@@ -9,4 +9,17 @@ public class Garage extends Byggnader {
     public int getBilar() {
         return bilar;
     }
+
+    
+    @Override
+    public String toString() {
+        return "Lägenhetshus {" +
+                "antal=" + antal +
+                ", kund=" + kund +
+                ", pris=" + pris + "SEK" +
+                ", kapacitet (bilar)=" + bilar +
+                ", yta per bil=" + yta0 +
+                " m2, annan yta=" + yta1 +
+                " m2}";
+    }
 }

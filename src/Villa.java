@@ -7,8 +7,8 @@ public class Villa extends Bostad {
     public String toString() {
         return "Villa {" +
                 "antal=" + antal +
-                "kund='" + kund +
-                ", pris=" + pris +
+                ", kund=" + kund +
+                ", pris=" + pris + "SEK" +
                 ", rum=" + rum +
                 ", badrum=" + badrum +
                 ", kök=" + kök +
