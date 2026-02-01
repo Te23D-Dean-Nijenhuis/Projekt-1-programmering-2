@@ -2,8 +2,8 @@ public class LägenhetsHus extends Byggnad{
     private int våningar;
     private int lägenheterPerVåning;
 
-    public LägenhetsHus (int pris, int yta0, int yta1, String kund, int våningar, int lägenheterPerVåning){
-        super(pris, yta0, yta1, kund);
+    public LägenhetsHus (int pris, int yta0, int yta1, String kund, int antal, int våningar, int lägenheterPerVåning){
+        super(pris, yta0, yta1, kund, antal);
         this.våningar = våningar;
         this.lägenheterPerVåning = lägenheterPerVåning;
     }

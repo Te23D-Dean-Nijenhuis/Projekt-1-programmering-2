@@ -5,12 +5,14 @@ public class Byggnad {
     protected int yta1; // yta 1 till exempel utomhus
 
     protected String kund;
+    protected int antal;
 
-    public Byggnad(int pris, int yta0, int yta1, String kund) {
+    public Byggnad(int pris, int yta0, int yta1, String kund, int antal) {
         this.pris = pris;
         this.yta0 = yta0;
         this.yta1 = yta1;
         this.kund = kund;
+        this.antal = antal;
     }
 
     public String getKund() {

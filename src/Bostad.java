@@ -3,8 +3,8 @@ public class Bostad extends Byggnad {
     protected int badrum;
     protected int kök;
 
-    public Bostad(int pris, int yta0, int yta1, String kund, int rum, int badrum, int kök){
-        super(pris, yta0, yta1, kund);
+    public Bostad(int pris, int yta0, int yta1, String kund, int antal, int rum, int badrum, int kök){
+        super(pris, yta0, yta1, kund, antal);
         this.rum = rum;
         this.badrum = badrum;
         this.kök = kök;
